@@ -1,22 +1,27 @@
-import admin from 'firebase-admin';
-
-// Initialisation de Firebase avec la variable d'environnement définie sur Render
-const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
-
-if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
-  });
-}
-
-const db = admin.firestore();
-const CONTENT_DOC = db.collection('portfolio').doc('content');
-
+import { initializeApp, cert, getApps } from 'firebase-admin/app';
+import { getFirestore } from 'firebase-admin/firestore';
 import cors from 'cors';
 import express from 'express';
+import path from 'path';
+import fs from 'fs';
 import crypto from 'crypto';
 import { createServer as createViteServer } from 'vite';
 import { defaultSiteContent } from './src/data/defaultContent.js';
+
+// Initialisation de Firebase si la variable d'environnement est disponible
+if (!getApps().length && process.env.FIREBASE_SERVICE_ACCOUNT) {
+  try {
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+    initializeApp({
+      credential: cert(serviceAccount),
+    });
+  } catch (e) {
+    console.error('Erreur d\'initialisation Firebase Admin:', e);
+  }
+}
+
+const db = getApps().length ? getFirestore() : null;
+const CONTENT_DOC = db ? db.collection('portfolio').doc('content') : null;
 
 const app = express();
 const PORT = 3000;
@@ -33,14 +38,8 @@ if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
 
-const CONTENT_FILE = path.join(DATA_DIR, 'content.json');
 const MESSAGES_FILE = path.join(DATA_DIR, 'messages.json');
 const AUTH_FILE = path.join(DATA_DIR, 'auth.json');
-
-// Initialize content file if missing
-if (!fs.existsSync(CONTENT_FILE)) {
-  fs.writeFileSync(CONTENT_FILE, JSON.stringify(defaultSiteContent, null, 2), 'utf-8');
-}
 
 // Initialize messages file if missing
 if (!fs.existsSync(MESSAGES_FILE)) {
@@ -156,39 +155,54 @@ app.get('/api/admin/verify', (req, res) => {
   }
 });
 
-// GET : Récupérer les données depuis Firestore
-app.get('/api/content', async (req, res) => {
+// GET : Récupérer les données depuis Firestore (avec fallback vers defaultSiteContent si inexistant)
+app.get('/api/content', async (req: express.Request, res: express.Response) => {
   try {
-    const doc = await CONTENT_DOC.get();
-    if (!doc.exists) {
-      return res.status(404).json({ error: 'Contenu non trouvé dans Firestore' });
+    if (CONTENT_DOC) {
+      const doc = await CONTENT_DOC.get();
+      if (doc.exists) {
+        return res.json(doc.data());
+      }
     }
-    res.json(doc.data());
+    // Si le document n'existe pas encore ou que Firestore n'est pas initialisé, renvoyer defaultSiteContent
+    res.json(defaultSiteContent);
   } catch (error) {
-    console.error('Erreur de lecture Firestore:', error);
+    console.error('Erreur lors de la récupération du contenu dans Firestore:', error);
     res.status(500).json({ error: 'Erreur serveur lors de la récupération des données' });
   }
 });
 
-// Reset Site Content
-app.post('/api/admin/reset-content', authMiddleware, (req, res) => {
+// --- PROTECTED ADMIN API ROUTES ---
+
+// PUT : Sauvegarder les modifications dans Firestore
+app.put('/api/content', authMiddleware, async (req: express.Request, res: express.Response) => {
   try {
-    fs.writeFileSync(CONTENT_FILE, JSON.stringify(defaultSiteContent, null, 2), 'utf-8');
-    res.json({ success: true, message: 'Contenu réinitialisé au modèle par défaut' });
-  } catch (err) {
-    res.status(500).json({ error: 'Erreur lors de la réinitialisation' });
+    const newContent = req.body;
+    if (!newContent || typeof newContent !== 'object') {
+      return res.status(400).json({ error: 'Données de contenu invalides' });
+    }
+
+    if (CONTENT_DOC) {
+      await CONTENT_DOC.set(newContent, { merge: true });
+    }
+
+    res.json({ success: true, message: 'Contenu mis à jour avec succès dans Firestore' });
+  } catch (error) {
+    console.error('Erreur d\'écriture /api/content dans Firestore:', error);
+    res.status(500).json({ error: 'Erreur serveur lors de la sauvegarde du contenu' });
   }
 });
 
-// PUT : Sauvegarder les modifications dans Firestore
-app.put('/api/content', async (req, res) => {
+// Reset Site Content dans Firestore
+app.post('/api/admin/reset-content', authMiddleware, async (req: express.Request, res: express.Response) => {
   try {
-    const newContent = req.body;
-    await CONTENT_DOC.set(newContent, { merge: true });
-    res.json({ success: true, message: 'Contenu mis à jour sur Firestore' });
-  } catch (error) {
-    console.error('Erreur d\'écriture Firestore:', error);
-    res.status(500).json({ error: 'Erreur serveur lors de la sauvegarde' });
+    if (CONTENT_DOC) {
+      await CONTENT_DOC.set(defaultSiteContent);
+    }
+    res.json({ success: true, message: 'Contenu réinitialisé au modèle par défaut' });
+  } catch (err) {
+    console.error('Erreur lors de la réinitialisation du contenu dans Firestore:', err);
+    res.status(500).json({ error: 'Erreur lors de la réinitialisation du contenu' });
   }
 });
 

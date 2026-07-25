@@ -133,8 +133,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setLoginError('');
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || '';
-
       const res = await fetch(`${API_URL}/api/admin/login`, {
         method: 'POST',
         headers: {
