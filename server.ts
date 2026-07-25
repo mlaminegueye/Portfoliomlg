@@ -1,3 +1,4 @@
+import cors from 'cors';
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -8,6 +9,10 @@ import { defaultSiteContent } from './src/data/defaultContent.js';
 const app = express();
 const PORT = 3000;
 
+app.use(cors({
+  origin: process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',') : ['https://portfoliomlg.vercel.app', 'http://localhost:5173', 'http://localhost:3000'],
+  credentials: true,
+}));
 app.use(express.json({ limit: '10mb' }));
 
 // Ensure data directory exists
@@ -87,7 +92,7 @@ function authMiddleware(req: express.Request, res: express.Response, next: expre
 // --- PUBLIC API ROUTES ---
 
 // Get Site Content
-app.get('${API_URL}/api/content', (req, res) => {
+app.get('/api/content', (req, res) => {
   try {
     const contentData = JSON.parse(fs.readFileSync(CONTENT_FILE, 'utf-8'));
     res.json(contentData);
@@ -151,7 +156,7 @@ app.get('/api/admin/verify', (req, res) => {
 // --- PROTECTED ADMIN API ROUTES ---
 
 // Update Site Content
-app.put('${API_URL}/api/content', authMiddleware, (req, res) => {
+app.put('/api/content', authMiddleware, (req, res) => {
   try {
     const updatedContent = req.body;
     fs.writeFileSync(CONTENT_FILE, JSON.stringify(updatedContent, null, 2), 'utf-8');
