@@ -1,3 +1,5 @@
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 import React, { useState, useEffect } from 'react';
 import { PublicPortfolio } from './components/PublicPortfolio';
 import { AdminDashboard } from './components/AdminDashboard';
@@ -31,7 +33,7 @@ export default function App() {
 
   const fetchContent = async () => {
     try {
-      const res = await fetch('/api/content');
+      const res = await fetch('${API_URL}${API_URL}/api/content');
       if (res.ok) {
         const data = await res.json();
         setContent(data);
@@ -57,7 +59,7 @@ export default function App() {
     if (!token) return false;
 
     try {
-      const res = await fetch('/api/content', {
+      const res = await fetch(`${API_URL}/api/content`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

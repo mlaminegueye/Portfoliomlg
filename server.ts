@@ -87,7 +87,7 @@ function authMiddleware(req: express.Request, res: express.Response, next: expre
 // --- PUBLIC API ROUTES ---
 
 // Get Site Content
-app.get('/api/content', (req, res) => {
+app.get('${API_URL}/api/content', (req, res) => {
   try {
     const contentData = JSON.parse(fs.readFileSync(CONTENT_FILE, 'utf-8'));
     res.json(contentData);
@@ -151,7 +151,7 @@ app.get('/api/admin/verify', (req, res) => {
 // --- PROTECTED ADMIN API ROUTES ---
 
 // Update Site Content
-app.put('/api/content', authMiddleware, (req, res) => {
+app.put('${API_URL}/api/content', authMiddleware, (req, res) => {
   try {
     const updatedContent = req.body;
     fs.writeFileSync(CONTENT_FILE, JSON.stringify(updatedContent, null, 2), 'utf-8');

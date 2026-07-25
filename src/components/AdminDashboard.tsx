@@ -1,3 +1,5 @@
+const API_URL = import.meta.env.VITE_API_URL || '';
+
 import React, { useState, useEffect } from 'react';
 import {
   Lock,
@@ -96,7 +98,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     if (!token) return;
     setLoadingMessages(true);
     try {
-      const res = await fetch('/api/admin/messages', {
+      const res = await fetch('${API_URL}/api/admin/messages...', {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
@@ -113,7 +115,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   const handleDeleteMessage = async (id: string) => {
     if (!token || !confirm('Voulez-vous vraiment supprimer ce message ?')) return;
     try {
-      const res = await fetch(`/api/admin/messages/${id}`, {
+      const res = await fetch(`${API_URL}/api/admin/messages.../${id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -131,7 +133,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setLoginError('');
 
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch('${API_URL}/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password: passwordInput }),
@@ -180,7 +182,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
-        const fetchRes = await fetch('/api/content');
+        const fetchRes = await fetch('${API_URL}/api/content');
         if (fetchRes.ok) {
           const fresh = await fetchRes.json();
           setContent(fresh);
@@ -333,9 +335,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* SAVE STATUS BANNER */}
       {saveStatus && (
         <div
-          className={`px-6 py-3 text-sm font-medium flex items-center justify-between ${
-            saveStatus.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
-          }`}
+          className={`px-6 py-3 text-sm font-medium flex items-center justify-between ${saveStatus.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'
+            }`}
         >
           <div className="flex items-center gap-2">
             {saveStatus.type === 'success' ? <Check className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
@@ -354,9 +355,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <nav className="space-y-1">
             <button
               onClick={() => setActiveTab('hero')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'hero' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'hero' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Layout className="w-4 h-4" />
               <span>Accueil & Hero</span>
@@ -364,9 +364,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('about')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'about' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'about' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <User className="w-4 h-4" />
               <span>À propos & Bio</span>
@@ -374,9 +373,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('practice')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'practice' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'practice' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Briefcase className="w-4 h-4" />
               <span>Domaines de Pratique</span>
@@ -384,9 +382,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('work')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'work' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'work' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Briefcase className="w-4 h-4" />
               <span>Projets Sélectionnés</span>
@@ -394,9 +391,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('photography')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'photography' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'photography' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Camera className="w-4 h-4" />
               <span>Séries Photographiques</span>
@@ -404,9 +400,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('film')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'film' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'film' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Film className="w-4 h-4" />
               <span>Films & Cinéma</span>
@@ -414,9 +409,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('community')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'community' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'community' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Users className="w-4 h-4" />
               <span>Communauté & Parcours</span>
@@ -424,9 +418,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('portfolios')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'portfolios' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'portfolios' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <FileText className="w-4 h-4" />
               <span>Portfolios PDF</span>
@@ -434,9 +427,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('contact')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'contact' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'contact' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Mail className="w-4 h-4" />
               <span>Contact & Réseaux</span>
@@ -446,9 +438,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('messages')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'messages' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'messages' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <MessageSquare className="w-4 h-4" />
               <span>Messages Reçus</span>
@@ -456,9 +447,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             <button
               onClick={() => setActiveTab('security')}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${
-                activeTab === 'security' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
-              }`}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-xs font-medium text-left transition-colors ${activeTab === 'security' ? 'bg-[#b5762f] text-white' : 'text-white/70 hover:bg-white/5'
+                }`}
             >
               <Shield className="w-4 h-4" />
               <span>Sécurité & Reset</span>
