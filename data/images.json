@@ -1,0 +1,172 @@
+[
+  {
+    "key": "hero_portrait",
+    "label": "Hero Main Portrait",
+    "category": "Hero",
+    "originalUrl": "https://images.pexels.com/photos/18267320/pexels-photo-18267320.jpeg?auto=compress&cs=tinysrgb&w=1920",
+    "localUrl": "/images/hero_portrait.jpg",
+    "filename": "hero_portrait.jpg",
+    "sizeBytes": 675031,
+    "updatedAt": "2026-07-26T16:10:23.527Z"
+  },
+  {
+    "key": "about_portrait",
+    "label": "About Biography Portrait",
+    "category": "About",
+    "originalUrl": "https://images.pexels.com/photos/36514956/pexels-photo-36514956.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/about_portrait.jpg",
+    "filename": "about_portrait.jpg",
+    "sizeBytes": 105099,
+    "updatedAt": "2026-07-26T16:10:23.993Z"
+  },
+  {
+    "key": "contact_portrait",
+    "label": "Contact Section Image",
+    "category": "Contact",
+    "originalUrl": "https://images.pexels.com/photos/2505377/pexels-photo-2505377.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/contact_portrait.jpg",
+    "filename": "contact_portrait.jpg",
+    "sizeBytes": 48256,
+    "updatedAt": "2026-07-26T16:10:24.666Z"
+  },
+  {
+    "key": "project_njangaan",
+    "label": "Project: Njàngaan, Kanam yu yees",
+    "category": "Projects",
+    "originalUrl": "https://images.pexels.com/photos/32293359/pexels-photo-32293359.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/project_njangaan.jpg",
+    "filename": "project_njangaan.jpg",
+    "sizeBytes": 61267,
+    "updatedAt": "2026-07-26T16:10:25.075Z"
+  },
+  {
+    "key": "project_ndongo",
+    "label": "Project: Ndongo",
+    "category": "Projects",
+    "originalUrl": "https://images.pexels.com/photos/30253027/pexels-photo-30253027.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/project_ndongo.jpg",
+    "filename": "project_ndongo.jpg",
+    "sizeBytes": 93345,
+    "updatedAt": "2026-07-26T16:10:26.249Z"
+  },
+  {
+    "key": "project_mars_virtuel",
+    "label": "Project: Mars Virtuel",
+    "category": "Projects",
+    "originalUrl": "https://images.pexels.com/photos/13136106/pexels-photo-13136106.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/project_mars_virtuel.jpg",
+    "filename": "project_mars_virtuel.jpg",
+    "sizeBytes": 84703,
+    "updatedAt": "2026-07-26T16:10:26.796Z"
+  },
+  {
+    "key": "project_seesd",
+    "label": "Project: SeeSD Communication",
+    "category": "Projects",
+    "originalUrl": "https://images.pexels.com/photos/13080475/pexels-photo-13080475.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/project_seesd.jpg",
+    "filename": "project_seesd.jpg",
+    "sizeBytes": 132989,
+    "updatedAt": "2026-07-26T16:10:27.376Z"
+  },
+  {
+    "key": "project_mosquee",
+    "label": "Project: Mosquée de la Divinité",
+    "category": "Projects",
+    "originalUrl": "https://images.pexels.com/photos/33972547/pexels-photo-33972547.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/project_mosquee.jpg",
+    "filename": "project_mosquee.jpg",
+    "sizeBytes": 117629,
+    "updatedAt": "2026-07-26T16:10:27.861Z"
+  },
+  {
+    "key": "project_daily_life",
+    "label": "Project: Daily Life",
+    "category": "Projects",
+    "originalUrl": "https://images.pexels.com/photos/28075371/pexels-photo-28075371.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/project_daily_life.jpg",
+    "filename": "project_daily_life.jpg",
+    "sizeBytes": 50639,
+    "updatedAt": "2026-07-26T16:10:28.551Z"
+  },
+  {
+    "key": "series_documentary",
+    "label": "Series: Documentary Photography",
+    "category": "Photo Series",
+    "originalUrl": "https://images.pexels.com/photos/32968668/pexels-photo-32968668.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "localUrl": "/images/series_documentary.jpg",
+    "filename": "series_documentary.jpg",
+    "sizeBytes": 132858,
+    "updatedAt": "2026-07-26T16:10:29.286Z"
+  },
+  {
+    "key": "series_portraits",
+    "label": "Series: Portraits",
+    "category": "Photo Series",
+    "originalUrl": "https://images.pexels.com/photos/10641808/pexels-photo-10641808.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/series_portraits.jpg",
+    "filename": "series_portraits.jpg",
+    "sizeBytes": 217053,
+    "updatedAt": "2026-07-26T16:10:29.859Z"
+  },
+  {
+    "key": "series_community",
+    "label": "Series: Community & Culture",
+    "category": "Photo Series",
+    "originalUrl": "https://images.pexels.com/photos/27879059/pexels-photo-27879059.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/series_community.jpg",
+    "filename": "series_community.jpg",
+    "sizeBytes": 86552,
+    "updatedAt": "2026-07-26T16:10:30.660Z"
+  },
+  {
+    "key": "series_education",
+    "label": "Series: Education & Youth",
+    "category": "Photo Series",
+    "originalUrl": "https://images.pexels.com/photos/34379886/pexels-photo-34379886.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/series_education.jpg",
+    "filename": "series_education.jpg",
+    "sizeBytes": 57774,
+    "updatedAt": "2026-07-26T16:10:31.237Z"
+  },
+  {
+    "key": "series_personal",
+    "label": "Series: Personal Projects",
+    "category": "Photo Series",
+    "originalUrl": "https://images.pexels.com/photos/36969840/pexels-photo-36969840.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/series_personal.jpg",
+    "filename": "series_personal.jpg",
+    "sizeBytes": 237777,
+    "updatedAt": "2026-07-26T16:10:31.972Z"
+  },
+  {
+    "key": "film_njangaan",
+    "label": "Film: Njàngaan",
+    "category": "Films",
+    "originalUrl": "https://images.pexels.com/photos/35670095/pexels-photo-35670095.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/film_njangaan.jpg",
+    "filename": "film_njangaan.jpg",
+    "sizeBytes": 64806,
+    "updatedAt": "2026-07-26T16:10:32.457Z"
+  },
+  {
+    "key": "film_ndongo",
+    "label": "Film: Ndongo",
+    "category": "Films",
+    "originalUrl": "https://images.pexels.com/photos/31325259/pexels-photo-31325259.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/film_ndongo.jpg",
+    "filename": "film_ndongo.jpg",
+    "sizeBytes": 93476,
+    "updatedAt": "2026-07-26T16:10:33.044Z"
+  },
+  {
+    "key": "film_seesd",
+    "label": "Film: SeeSD Stories",
+    "category": "Films",
+    "originalUrl": "https://images.pexels.com/photos/8042458/pexels-photo-8042458.jpeg?auto=compress&cs=tinysrgb&w=800",
+    "localUrl": "/images/film_seesd.jpg",
+    "filename": "film_seesd.jpg",
+    "sizeBytes": 71616,
+    "updatedAt": "2026-07-26T16:10:33.292Z"
+  }
+]
