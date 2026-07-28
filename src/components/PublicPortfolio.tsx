@@ -73,7 +73,6 @@ export const PublicPortfolio: React.FC<PublicPortfolioProps> = ({ content, onOpe
           </a>
 
           <ul className="hidden md:flex items-center gap-7 text-sm font-normal">
-            <li><a href="#home" className="nav-link transition-colors">Accueil</a></li>
             <li><a href="#about" className="nav-link transition-colors">À propos</a></li>
             <li><a href="#work" className="nav-link transition-colors">Projets</a></li>
             <li><a href="#photography" className="nav-link transition-colors">Photographie</a></li>
@@ -98,7 +97,6 @@ export const PublicPortfolio: React.FC<PublicPortfolioProps> = ({ content, onOpe
         {/* Mobile menu */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-black/10 px-6 py-4 flex flex-col gap-3 text-sm bg-[#f7f5f1]">
-            <a href="#home" onClick={() => setMobileMenuOpen(false)} className="block py-1">Accueil</a>
             <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block py-1">À propos</a>
             <a href="#work" onClick={() => setMobileMenuOpen(false)} className="block py-1">Projets</a>
             <a href="#photography" onClick={() => setMobileMenuOpen(false)} className="block py-1">Photographie</a>
@@ -199,11 +197,15 @@ export const PublicPortfolio: React.FC<PublicPortfolioProps> = ({ content, onOpe
           </h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-black/10 border border-black/10">
             {content.practiceAreas.map((prac) => (
-              <div key={prac.id} className="bg-[#f7f5f1] p-7 transition-colors hover:bg-white/80">
+              <a
+                key={prac.id}
+                href={prac.sectionId ? `#${prac.sectionId}` : '#about'}
+                className="block bg-[#f7f5f1] p-7 transition-colors hover:bg-white/80"
+              >
                 <span className="eyebrow text-[#b5762f]">{prac.number}</span>
                 <h4 className="serif text-xl mt-3 text-[#141414]">{prac.title}</h4>
                 <p className="text-sm text-[#555] mt-2 leading-relaxed">{prac.desc}</p>
-              </div>
+              </a>
             ))}
           </div>
         </section>

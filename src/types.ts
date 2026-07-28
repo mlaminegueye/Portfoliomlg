@@ -3,6 +3,7 @@ export interface PracticeArea {
   number: string;
   title: string;
   desc: string;
+  sectionId?: string;
 }
 
 export interface SelectedProject {
