@@ -23,6 +23,14 @@ export interface PhotoSeries {
   aspect?: string;
 }
 
+export interface DesignItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  alt: string;
+}
+
 export interface FilmProject {
   id: string;
   category: string;
@@ -33,6 +41,21 @@ export interface FilmProject {
   trailerUrl: string;
   trailerLabel: string;
   image: string;
+}
+
+export interface CommItem {
+  id: string;
+  category: string;
+  title: string;
+  desc: string;
+  image: string;
+  alt: string;
+}
+
+export interface AdditionalColumn {
+  id: string;
+  title: string;
+  items: string[];
 }
 
 export interface TimelineItem {
@@ -100,16 +123,23 @@ export interface SiteContent {
   photoTitle: string;
   photoIntro: string;
   photoSeries: PhotoSeries[];
+  designEyebrow: string;
+  designTitle: string;
+  designIntro: string;
+  designItems: DesignItem[];
   filmEyebrow: string;
   filmTitle: string;
   films: FilmProject[];
   commEyebrow: string;
   commTitle: string;
+  commIntro: string;
+  commItems: CommItem[];
   timeline: TimelineItem[];
   portEyebrow: string;
   portTitle: string;
   portIntro: string;
   portfolios: PortfolioPdf[];
+  additionalColumns: AdditionalColumn[];
   contact: ContactInfo;
   footer: FooterSection;
 }

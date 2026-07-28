@@ -77,6 +77,7 @@ export const PublicPortfolio: React.FC<PublicPortfolioProps> = ({ content, onOpe
             <li><a href="#about" className="nav-link transition-colors">À propos</a></li>
             <li><a href="#work" className="nav-link transition-colors">Projets</a></li>
             <li><a href="#photography" className="nav-link transition-colors">Photographie</a></li>
+            <li><a href="#design" className="nav-link transition-colors">Design</a></li>
             <li><a href="#film" className="nav-link transition-colors">Films</a></li>
             <li><a href="#community" className="nav-link transition-colors">Communauté</a></li>
             <li><a href="#portfolios" className="nav-link transition-colors">Portfolios</a></li>
@@ -101,6 +102,7 @@ export const PublicPortfolio: React.FC<PublicPortfolioProps> = ({ content, onOpe
             <a href="#about" onClick={() => setMobileMenuOpen(false)} className="block py-1">À propos</a>
             <a href="#work" onClick={() => setMobileMenuOpen(false)} className="block py-1">Projets</a>
             <a href="#photography" onClick={() => setMobileMenuOpen(false)} className="block py-1">Photographie</a>
+            <a href="#design" onClick={() => setMobileMenuOpen(false)} className="block py-1">Design</a>
             <a href="#film" onClick={() => setMobileMenuOpen(false)} className="block py-1">Films</a>
             <a href="#community" onClick={() => setMobileMenuOpen(false)} className="block py-1">Communauté</a>
             <a href="#portfolios" onClick={() => setMobileMenuOpen(false)} className="block py-1">Portfolios</a>
@@ -277,6 +279,43 @@ export const PublicPortfolio: React.FC<PublicPortfolioProps> = ({ content, onOpe
           </div>
         </section>
 
+        {/* DESIGN */}
+        <section id="design" className="w-full bg-[#141414] text-white py-24">
+          <div className="max-w-7xl mx-auto px-6">
+            <p className="eyebrow text-[#e9c88f] mb-4 font-medium">
+              {content.designEyebrow}
+            </p>
+            <h2 className="serif text-3xl md:text-4xl mb-3 text-white font-medium">
+              {content.designTitle}
+            </h2>
+            <p className="max-w-2xl text-white/65 mb-14 leading-relaxed">
+              {content.designIntro}
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {content.designItems.map((item) => (
+                <article
+                  key={item.id}
+                  onClick={() => setLightboxImg(item.image)}
+                  className="group cursor-pointer lb-trigger"
+                >
+                  <div className="overflow-hidden">
+                    <img
+                      loading="lazy"
+                      className="w-full aspect-[4/3] object-cover grayscale-img transform group-hover:scale-105 transition-all duration-700"
+                      src={item.image}
+                      alt={item.alt}
+                    />
+                  </div>
+                  <div className="mt-4">
+                    <h3 className="serif text-xl text-white font-medium">{item.title}</h3>
+                    <p className="text-white/60 mt-2 text-sm leading-relaxed">{item.subtitle}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* FILM */}
         <section id="film" className="w-full bg-[#0f0f0f] text-white py-24">
           <div className="max-w-7xl mx-auto px-6">
@@ -328,56 +367,184 @@ export const PublicPortfolio: React.FC<PublicPortfolioProps> = ({ content, onOpe
         </section>
 
         {/* COMMUNITY & RESEARCH */}
-        <section id="community" className="w-full max-w-7xl mx-auto px-6 py-24">
-          <p className="eyebrow text-[#b5762f] mb-4 font-medium">
-            {content.commEyebrow}
-          </p>
-          <h2 className="serif text-3xl md:text-4xl mb-14 text-[#141414] font-medium">
-            {content.commTitle}
-          </h2>
-          <div className="border-l-2 border-black/15 pl-8 md:pl-12 space-y-12">
-            {content.timeline.map((item) => (
-              <div key={item.id} className="relative">
-                <span className="absolute -left-[41px] md:-left-[57px] top-1.5 w-3 h-3 rounded-full bg-[#b5762f]"></span>
-                <span className="eyebrow text-[#b5762f] font-medium">{item.year}</span>
-                <h3 className="serif text-xl mt-1 text-[#141414] font-medium">{item.title}</h3>
-                <p className="text-[#555] mt-2 leading-relaxed">{item.description}</p>
+        <section id="community" className="w-full py-24 bg-[#f7f5f1]">
+          <div className="max-w-7xl mx-auto px-6">
+
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+              <div>
+                <p className="eyebrow text-[#b5762f] mb-4 font-medium">
+                  {content.commEyebrow}
+                </p>
+                <h2 className="serif text-3xl md:text-4xl text-[#141414] font-medium">
+                  {content.commTitle}
+                </h2>
               </div>
-            ))}
+              <p className="max-w-sm text-[#666] text-sm leading-relaxed md:text-right">
+                {content.commIntro}
+              </p>
+            </div>
+
+            {/* Featured first item — full-width horizontal card */}
+            {content.commItems[0] && (
+              <article
+                onClick={() => setLightboxImg(content.commItems[0].image)}
+                className="group cursor-pointer lb-trigger mb-8 grid md:grid-cols-2 gap-0 bg-white border border-black/8 overflow-hidden hover:shadow-md transition-shadow duration-500"
+              >
+                <div className="overflow-hidden">
+                  <img
+                    loading="lazy"
+                    className="w-full h-full min-h-[280px] object-cover grayscale-img transform group-hover:scale-105 transition-all duration-700"
+                    src={content.commItems[0].image}
+                    alt={content.commItems[0].alt}
+                  />
+                </div>
+                <div className="p-8 md:p-10 flex flex-col justify-center">
+                  <p className="eyebrow text-[#b5762f] mb-3 font-medium">
+                    {content.commItems[0].category}
+                  </p>
+                  <h3 className="serif text-2xl md:text-3xl text-[#141414] font-medium leading-snug">
+                    {content.commItems[0].title}
+                  </h3>
+                  <div className="w-8 h-px bg-[#b5762f] my-5" />
+                  <p className="text-[#555] text-sm leading-relaxed">
+                    {content.commItems[0].desc}
+                  </p>
+                </div>
+              </article>
+            )}
+
+            {/* 2×2 grid for remaining items */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-black/8 border border-black/8">
+              {content.commItems.slice(1).map((item) => (
+                <article
+                  key={item.id}
+                  onClick={() => setLightboxImg(item.image)}
+                  className="group cursor-pointer lb-trigger bg-white p-0 overflow-hidden hover:shadow-md transition-shadow duration-500 flex flex-col"
+                >
+                  <div className="overflow-hidden">
+                    <img
+                      loading="lazy"
+                      className="w-full aspect-[4/3] object-cover grayscale-img transform group-hover:scale-105 transition-all duration-700"
+                      src={item.image}
+                      alt={item.alt}
+                    />
+                  </div>
+                  <div className="p-6 flex flex-col flex-1">
+                    <p className="eyebrow text-[#b5762f] mb-2 font-medium text-xs">
+                      {item.category}
+                    </p>
+                    <h3 className="serif text-lg text-[#141414] font-medium leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[#666] text-xs mt-3 leading-relaxed flex-1">
+                      {item.desc}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
           </div>
         </section>
 
         {/* PORTFOLIOS */}
         <section id="portfolios" className="w-full bg-[#efece5] py-24">
           <div className="max-w-7xl mx-auto px-6">
-            <p className="eyebrow text-[#b5762f] mb-4 font-medium">
-              {content.portEyebrow}
-            </p>
-            <h2 className="serif text-3xl md:text-4xl mb-3 text-[#141414] font-medium">
-              {content.portTitle}
-            </h2>
-            <p className="max-w-2xl text-[#555] mb-12 leading-relaxed">
-              {content.portIntro}
-            </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {content.portfolios.map((pf) => (
-                <div key={pf.id} className="bg-[#f7f5f1] border border-black/10 p-7 flex flex-col justify-between">
-                  <div>
-                    <h3 className="serif text-xl text-[#141414] font-medium">{pf.title}</h3>
-                    <p className="text-sm text-[#666] mt-2 leading-relaxed">{pf.description}</p>
-                  </div>
-                  <a
-                    href={pf.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 mt-6 px-5 py-2.5 text-sm bg-[#141414] text-white hover:bg-black transition-colors self-start"
-                  >
-                    <Download className="w-4 h-4" />
-                    <span className="font-medium">{pf.btnLabel || 'Download PDF'}</span>
-                  </a>
+
+            {/* Header */}
+            <div className="mb-12">
+              <p className="eyebrow text-[#b5762f] mb-4 font-medium">
+                {content.portEyebrow}
+              </p>
+              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                <h2 className="serif text-3xl md:text-4xl text-[#141414] font-medium">
+                  {content.portTitle}
+                </h2>
+                <p className="max-w-sm text-[#666] text-sm leading-relaxed md:text-right">
+                  {content.portIntro}
+                </p>
+              </div>
+            </div>
+
+            {/* 4-column grid */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-black/10">
+              {content.portfolios.map((pf, idx) => (
+                <div
+                  key={pf.id}
+                  className="group bg-[#f7f5f1] hover:bg-white p-6 flex flex-col transition-colors duration-300"
+                >
+                  <span className="text-[10px] font-medium tracking-widest text-[#b5762f]/70 mb-5 tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="serif text-lg text-[#141414] font-medium leading-snug flex-1">
+                    {pf.title}
+                  </h3>
+                  <div className="w-5 h-px bg-[#b5762f]/40 my-4 group-hover:w-8 group-hover:bg-[#b5762f] transition-all duration-300" />
+                  <p className="text-xs text-[#666] leading-relaxed">
+                    {pf.description}
+                  </p>
                 </div>
               ))}
             </div>
+
+          </div>
+        </section>
+
+        {/* ADDITIONAL */}
+        <section id="additional" className="w-full bg-[#141414] text-white py-24">
+          <div className="max-w-7xl mx-auto px-6">
+
+            {/* Header */}
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-16 pb-8 border-b border-white/10">
+              <div>
+                <p className="eyebrow text-[#e9c88f] mb-4 font-medium">Additional</p>
+                <h2 className="serif text-3xl md:text-4xl text-white font-medium">
+                  Practice & Presence
+                </h2>
+              </div>
+              <p className="max-w-xs text-white/50 text-sm leading-relaxed md:text-right">
+                Collaborations, exhibitions, awards, publications and recurring questions.
+              </p>
+            </div>
+
+            {/* 3-column grid */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14">
+              {content.additionalColumns.map((col, idx) => (
+                <div key={col.id}>
+                  {/* Index + title */}
+                  <div className="flex items-baseline gap-3 mb-5">
+                    <span className="text-[10px] font-medium tracking-widest text-[#e9c88f]/60 tabular-nums shrink-0">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="serif text-xl text-white font-medium leading-snug">
+                      {col.title}
+                    </h3>
+                  </div>
+                  {/* Gold rule */}
+                  <div className="w-8 h-px bg-[#b5762f] mb-5" />
+                  {/* Items */}
+                  <ul className="space-y-3">
+                    {col.items.map((item, i) => {
+                      const parts = item.split(' — ');
+                      const isFaq = parts.length === 2 && col.id === 'faq';
+                      return isFaq ? (
+                        <li key={i} className="text-sm">
+                          <span className="text-white/50">{parts[0]} —</span>
+                          <span className="text-white/85"> {parts[1]}</span>
+                        </li>
+                      ) : (
+                        <li key={i} className="flex items-start gap-2.5 text-sm text-white/65 leading-relaxed">
+                          <span className="mt-[6px] w-1 h-1 rounded-full bg-[#b5762f] shrink-0" />
+                          {item}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
           </div>
         </section>
 
