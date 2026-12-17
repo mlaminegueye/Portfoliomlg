@@ -35,11 +35,15 @@ begin
     raise exception 'RLS FAIL: anon cannot read published project';
   end if;
 
-  -- Anon MUST NOT read contact_messages
-  select count(*) into v_count from public.contact_messages;
-  if v_count <> 0 then
-    raise exception 'RLS FAIL: anon can read contact_messages';
-  end if;
+  -- Anon MUST NOT read contact_messages (blocked either by REVOKE or by RLS)
+  begin
+    select count(*) into v_count from public.contact_messages;
+    if v_count <> 0 then
+      raise exception 'RLS FAIL: anon can read contact_messages';
+    end if;
+  exception when insufficient_privilege then
+    -- Expected when SELECT is revoked from anon
+  end;
 
   -- Anon MUST NOT insert into projects
   begin

@@ -19,6 +19,7 @@ Ouvrez **SQL Editor** dans votre dashboard Supabase et exécutez successivement 
 1. `supabase/migrations/001_initial_schema.sql` — 12 tables métier bilingues FR/EN + `contact_messages`, `admin_users`, `content_versions`.
 2. `supabase/migrations/002_functions_and_triggers.sql` — Triggers `updated_at`, `is_admin()`, publication/versionning, prévisualisation sécurisée par token, nettoyage démo.
 3. `supabase/migrations/003_rls_and_storage.sql` — Activation RLS sur toutes les tables, politiques `anon` vs `is_admin()`, création des buckets `portfolio-media` (15 Mo) et `portfolio-documents` (30 Mo PDF).
+4. `supabase/migrations/004_table_grants.sql` — Attribution explicite des privilèges PostgreSQL (`GRANT` / `REVOKE`) en moindre privilège pour `anon` et `authenticated`.
 
 ### Vérification obligatoire des politiques RLS
 Exécutez `supabase/tests/rls_verification.sql` dans le SQL Editor :
