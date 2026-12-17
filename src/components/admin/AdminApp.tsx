@@ -5,6 +5,8 @@ import { AdminLayout } from './AdminLayout';
 import { DashboardOverview } from './DashboardOverview';
 import { MediaLibrary } from './media/MediaLibrary';
 import { AdminModulePlaceholder } from './AdminModulePlaceholder';
+import { ProjectsManager } from './projects/ProjectsManager';
+import { ProjectEditor } from './projects/ProjectEditor';
 
 export const AdminApp: React.FC = () => {
   return (
@@ -22,45 +24,19 @@ export const AdminApp: React.FC = () => {
               />
             }
           />
-          <Route
-            path="projects/*"
-            element={
-              <AdminModulePlaceholder
-                title="Gestion des Projets & Page Builder"
-                phaseLabel="Prévu en Phase 4"
-                description="CRUD complet des projets, éditeur visuel des 10 types de sections, réorganisation par Drag & Drop, brouillons, prévisualisation et historique de versions."
-              />
-            }
-          />
+          <Route path="projects" element={<ProjectsManager />} />
+          <Route path="projects/:projectId" element={<ProjectEditor />} />
           <Route
             path="graphic-design"
-            element={
-              <AdminModulePlaceholder
-                title="Design Graphique"
-                phaseLabel="Prévu en Phase 4"
-                description="Espace dédié aux projets de design graphique, identités visuelles et systèmes éditoriaux."
-              />
-            }
+            element={<ProjectsManager fixedDiscipline="graphic_design" />}
           />
           <Route
             path="photography"
-            element={
-              <AdminModulePlaceholder
-                title="Photographie"
-                phaseLabel="Prévu en Phase 4"
-                description="Gestion des séries photographiques, presets de grille (panoramique / portrait) et galeries."
-              />
-            }
+            element={<ProjectsManager fixedDiscipline="photography" />}
           />
           <Route
             path="filmmaking"
-            element={
-              <AdminModulePlaceholder
-                title="Cinéma & Films"
-                phaseLabel="Prévu en Phase 4"
-                description="Gestion des documentaires et courts-métrages, synopsis bilingues, rôles et liens vidéo."
-              />
-            }
+            element={<ProjectsManager fixedDiscipline="filmmaking" />}
           />
           <Route
             path="community"
