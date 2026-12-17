@@ -14,11 +14,9 @@ import { EditionDetailPage } from './pages/EditionDetailPage';
 import { fetchPublicPortfolioBundle } from './lib/queries/public';
 import { getFallbackPortfolioBundle } from './lib/fallbackData';
 import type { PublicPortfolioBundle } from './types/portfolio';
-import type { SiteContent } from './types';
-import { defaultSiteContent } from './data/defaultContent';
 
-const LazyLegacyAdmin = lazy(() =>
-  import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
+const LazyAdminApp = lazy(() =>
+  import('./components/admin/AdminApp').then((m) => ({ default: m.AdminApp }))
 );
 
 const HashAdminRedirect: React.FC = () => {
@@ -67,75 +65,6 @@ const HomePage: React.FC = () => {
   return <PublicPortfolio bundle={bundle} />;
 };
 
-/**
- * Temporary wrapper preserving the existing AdminDashboard at /admin
- * until Phases 3–5 replace it with the Supabase Auth + 12-module CMS.
- */
-const LegacyAdminBridge: React.FC = () => {
-  const navigate = useNavigate();
-  const [content, setContent] = useState<SiteContent>(defaultSiteContent);
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('admin_token'));
-
-  useEffect(() => {
-    fetch('/api/content')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data) setContent(data);
-      })
-      .catch(() => {});
-  }, []);
-
-  const handleSaveContent = async (newContent: SiteContent): Promise<boolean> => {
-    if (!token) return false;
-    try {
-      const res = await fetch('/api/content', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(newContent),
-      });
-      if (res.ok) {
-        setContent(newContent);
-        return true;
-      }
-      if (res.status === 401) {
-        setToken(null);
-        localStorage.removeItem('admin_token');
-      }
-      return false;
-    } catch {
-      return false;
-    }
-  };
-
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#141414] text-white flex items-center justify-center text-sm">
-          Chargement de l’administration…
-        </div>
-      }
-    >
-      <LazyLegacyAdmin
-        initialContent={content}
-        onSaveContent={handleSaveContent}
-        onCloseAdmin={() => navigate('/')}
-        token={token}
-        onLogin={(newToken) => {
-          setToken(newToken);
-          localStorage.setItem('admin_token', newToken);
-        }}
-        onLogout={() => {
-          setToken(null);
-          localStorage.removeItem('admin_token');
-        }}
-      />
-    </Suspense>
-  );
-};
-
 export default function App() {
   return (
     <LocaleProvider>
@@ -145,7 +74,20 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           <Route path="/editions/:slug" element={<EditionDetailPage />} />
-          <Route path="/admin/*" element={<LegacyAdminBridge />} />
+          <Route
+            path="/admin/*"
+            element={
+              <Suspense
+                fallback={
+                  <div className="min-h-screen bg-[#141414] text-white flex items-center justify-center text-sm">
+                    Chargement de l’administration…
+                  </div>
+                }
+              >
+                <LazyAdminApp />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
