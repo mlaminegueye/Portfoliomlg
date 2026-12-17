@@ -73,7 +73,19 @@ export async function getAdminSessionStatus(): Promise<AdminSessionState> {
     .eq('user_id', user.id)
     .maybeSingle();
 
-  if (adminError || !adminRow) {
+  if (adminError) {
+    await supabase.auth.signOut();
+    return {
+      configured: true,
+      authenticated: false,
+      isOfflineDemo: false,
+      userEmail: null,
+      adminRole: null,
+      error: `Erreur vérification admin_users : ${adminError.message}`,
+    };
+  }
+
+  if (!adminRow) {
     await supabase.auth.signOut();
     return {
       configured: true,
