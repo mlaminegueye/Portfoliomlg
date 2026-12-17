@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root { 
+  --accent: #b5762f; 
+}
+
+html { 
+  scroll-behavior: smooth; 
+}
+
+body { 
+  font-family: 'Work Sans', sans-serif; 
+}
+
+h1, h2, h3, .serif { 
+  font-family: 'Fraunces', serif; 
+}
+
+.eyebrow { 
+  letter-spacing: 0.28em; 
+  text-transform: uppercase; 
+  font-size: 0.72rem; 
+}
+
+.grayscale-img { 
+  filter: grayscale(100%) contrast(1.05); 
+  transition: filter .6s ease, transform .8s ease; 
+}
+
+.group:hover .grayscale-img, 
+.lb-trigger:hover .grayscale-img { 
+  filter: grayscale(0%); 
+}
+
+.fade-up { 
+  opacity: 0; 
+  transform: translateY(24px); 
+  animation: fadeUp 1s forwards; 
+}
+
+.d1 { animation-delay: .15s; }
+.d2 { animation-delay: .35s; }
+.d3 { animation-delay: .55s; }
+.d4 { animation-delay: .75s; }
+
+@keyframes fadeUp { 
+  to { 
+    opacity: 1; 
+    transform: none; 
+  } 
+}
+
+.hero-h { 
+  min-height: 85vh; 
+}
+
+.accent-line::after { 
+  content: ""; 
+  display: block; 
+  width: 56px; 
+  height: 2px; 
+  background: var(--accent); 
+  margin-top: 1rem; 
+}
+
+.nav-link:hover { 
+  color: var(--accent); 
+}
+
+::selection { 
+  background: var(--accent); 
+  color: #fff; 
+}

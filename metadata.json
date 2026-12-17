@@ -1,0 +1,6 @@
+{
+  "name": "Mouhamed Lamine Gueye — Portfolio & Admin Panel",
+  "description": "Portfolio de Mouhamed Lamine Gueye, Visual Storyteller à Dakar. Inclut un backend Express et une interface d'administration sécurisée par mot de passe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
