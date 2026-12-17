@@ -31,6 +31,12 @@ import type {
   SeoDefaultSettings,
 } from '../../types/portfolio';
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function isValidUuid(value?: string | null): value is string {
+  return Boolean(value && UUID_REGEX.test(value.trim()));
+}
+
 async function fetchMediaMapByIds(ids: Array<string | null | undefined>): Promise<Record<string, MediaRow>> {
   const supabase = getSupabaseClient();
   const uniqueIds = Array.from(new Set(ids.filter((id): id is string => Boolean(id))));
@@ -192,10 +198,10 @@ export async function fetchProjectBySlug(
   }
 
   try {
-    if (previewToken) {
+    if (isValidUuid(previewToken)) {
       const { data, error } = await supabase.rpc('get_project_preview', {
         p_slug: slug,
-        p_token: previewToken,
+        p_token: previewToken.trim(),
       });
 
       if (!error && data && typeof data === 'object' && !Array.isArray(data)) {
@@ -228,8 +234,11 @@ export async function fetchProjectBySlug(
       .eq('slug', slug)
       .maybeSingle();
 
-    if (error || !project) {
+    if (error) {
       return getFallbackProjectDetail(slug);
+    }
+    if (!project) {
+      return null;
     }
 
     const [sectionsRes, catLinksRes, relatedRes] = await Promise.all([
@@ -300,10 +309,10 @@ export async function fetchEditionBySlug(
   }
 
   try {
-    if (previewToken) {
+    if (isValidUuid(previewToken)) {
       const { data, error } = await supabase.rpc('get_edition_preview', {
         p_slug: slug,
-        p_token: previewToken,
+        p_token: previewToken.trim(),
       });
 
       if (!error && data && typeof data === 'object' && !Array.isArray(data)) {
@@ -338,8 +347,11 @@ export async function fetchEditionBySlug(
       .eq('slug', slug)
       .maybeSingle();
 
-    if (error || !edition) {
+    if (error) {
       return getFallbackEditionDetail(slug);
+    }
+    if (!edition) {
+      return null;
     }
 
     const { data: links } = await supabase
