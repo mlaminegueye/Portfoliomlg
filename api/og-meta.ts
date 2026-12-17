@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { getFallbackEditionDetail, getFallbackProjectDetail } from '../src/lib/fallbackData.js';
-import type { Locale, LocalizedText } from '../src/types/database.js';
+
+type Locale = 'fr' | 'en';
+type LocalizedText = { fr?: string; en?: string } | string | null | undefined;
 
 interface VercelReq extends IncomingMessage {
   query?: Record<string, string | string[] | undefined>;
@@ -20,10 +21,13 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function pickLocalized(field: LocalizedText | string | null | undefined, lang: Locale): string {
+function pickLocalized(field: LocalizedText, lang: Locale): string {
   if (!field) return '';
   if (typeof field === 'string') return field;
-  return field[lang]?.trim() || field[lang === 'fr' ? 'en' : 'fr']?.trim() || '';
+  const primary = field[lang]?.trim();
+  if (primary) return primary;
+  const fallback = field[lang === 'fr' ? 'en' : 'fr']?.trim();
+  return fallback || '';
 }
 
 function getQueryParam(req: VercelReq, key: string): string {
@@ -39,7 +43,7 @@ async function fetchSupabaseMeta(type: 'project' | 'edition', slug: string, lang
   const supabaseUrl = (process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '').trim();
   const anonKey = (process.env.VITE_SUPABASE_ANON_KEY || '').trim();
 
-  if (!supabaseUrl || !anonKey) {
+  if (!supabaseUrl || !anonKey || !slug) {
     return null;
   }
 
@@ -126,40 +130,23 @@ async function fetchSupabaseMeta(type: 'project' | 'edition', slug: string, lang
 export default async function handler(req: VercelReq, res: VercelRes) {
   const typeParam = getQueryParam(req, 'type') === 'edition' ? 'edition' : 'project';
   const slug = getQueryParam(req, 'slug');
-  const langParam = getQueryParam(req, 'lang') === 'en' ? 'en' : 'fr';
+  const langParam: Locale = getQueryParam(req, 'lang') === 'en' ? 'en' : 'fr';
 
   const host = req.headers.host || 'work.mouhamedlaminegueye.online';
   const protocol = host.includes('localhost') ? 'http' : 'https';
-  const canonicalPath = typeParam === 'edition' ? `/editions/${slug}` : `/projects/${slug}`;
+  const canonicalPath =
+    slug && typeParam === 'edition'
+      ? `/editions/${slug}`
+      : slug
+        ? `/projects/${slug}`
+        : '/';
   const canonicalUrl = `${protocol}://${host}${canonicalPath}${langParam === 'en' ? '?lang=en' : ''}`;
 
-  let meta = slug ? await fetchSupabaseMeta(typeParam, slug, langParam).catch(() => null) : null;
-
-  if (!meta && slug) {
-    if (typeParam === 'project') {
-      const fb = getFallbackProjectDetail(slug);
-      if (fb) {
-        meta = {
-          title: pickLocalized(fb.project.seo_title, langParam) || pickLocalized(fb.project.title, langParam),
-          description:
-            pickLocalized(fb.project.seo_description, langParam) ||
-            pickLocalized(fb.project.description, langParam),
-          imageUrl: fb.coverMedia?.public_url || '',
-        };
-      }
-    } else {
-      const fb = getFallbackEditionDetail(slug);
-      if (fb) {
-        meta = {
-          title: pickLocalized(fb.edition.seo_title, langParam) || pickLocalized(fb.edition.title, langParam),
-          description:
-            pickLocalized(fb.edition.seo_description, langParam) ||
-            pickLocalized(fb.edition.intro, langParam) ||
-            pickLocalized(fb.edition.description, langParam),
-          imageUrl: fb.coverMedia?.public_url || '',
-        };
-      }
-    }
+  let meta: { title: string; description: string; imageUrl: string } | null = null;
+  try {
+    meta = await fetchSupabaseMeta(typeParam, slug, langParam);
+  } catch {
+    meta = null;
   }
 
   const pageTitle = meta?.title
@@ -167,7 +154,9 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     : 'Mouhamed Lamine Gueye — Visual Storyteller';
   const pageDescription =
     meta?.description ||
-    'Portfolio de Mouhamed Lamine Gueye, Visual Storyteller à Dakar : design graphique, photographie documentaire et cinéma.';
+    (langParam === 'en'
+      ? 'Portfolio of Mouhamed Lamine Gueye, Dakar-based visual storyteller: graphic design, documentary photography and filmmaking.'
+      : 'Portfolio de Mouhamed Lamine Gueye, Visual Storyteller à Dakar : design graphique, photographie documentaire et cinéma.');
   const ogImage = meta?.imageUrl || '';
 
   const html = `<!doctype html>
