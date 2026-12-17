@@ -176,7 +176,7 @@ export type Json =
 // ----------------------------------------------------------------------------
 // Row Interfaces matching PostgreSQL Tables
 // ----------------------------------------------------------------------------
-export interface MediaRow {
+export type MediaRow = {
   id: string;
   bucket: string;
   storage_path: string;
@@ -197,7 +197,7 @@ export interface MediaRow {
   updated_at: string;
 }
 
-export interface ProfileRow {
+export type ProfileRow = {
   id: string;
   slug: string;
   full_name: string;
@@ -230,7 +230,7 @@ export interface ProfileRow {
   updated_at: string;
 }
 
-export interface CategoryRow {
+export type CategoryRow = {
   id: string;
   name: LocalizedText;
   slug: string;
@@ -242,7 +242,7 @@ export interface CategoryRow {
   updated_at: string;
 }
 
-export interface ProjectRow {
+export type ProjectRow = {
   id: string;
   title: LocalizedText;
   slug: string;
@@ -276,13 +276,13 @@ export interface ProjectRow {
   updated_at: string;
 }
 
-export interface ProjectCategoryRow {
+export type ProjectCategoryRow = {
   project_id: string;
   category_id: string;
   is_primary: boolean;
 }
 
-export interface ProjectSectionRow {
+export type ProjectSectionRow = {
   id: string;
   project_id: string;
   section_type: SectionType;
@@ -296,7 +296,7 @@ export interface ProjectSectionRow {
   updated_at: string;
 }
 
-export interface ExperienceRow {
+export type ExperienceRow = {
   id: string;
   experience_type: ExperienceType;
   title: LocalizedText;
@@ -314,7 +314,7 @@ export interface ExperienceRow {
   updated_at: string;
 }
 
-export interface EngagementRow {
+export type EngagementRow = {
   id: string;
   year_label: string;
   title: LocalizedText;
@@ -330,7 +330,7 @@ export interface EngagementRow {
   updated_at: string;
 }
 
-export interface CollaborationRow {
+export type CollaborationRow = {
   id: string;
   name: string;
   role_or_nature: LocalizedText;
@@ -347,7 +347,7 @@ export interface CollaborationRow {
   updated_at: string;
 }
 
-export interface PortfolioEditionRow {
+export type PortfolioEditionRow = {
   id: string;
   title: LocalizedText;
   slug: string;
@@ -372,7 +372,7 @@ export interface PortfolioEditionRow {
   updated_at: string;
 }
 
-export interface EditionProjectRow {
+export type EditionProjectRow = {
   id: string;
   edition_id: string;
   project_id: string;
@@ -385,7 +385,7 @@ export interface EditionProjectRow {
   updated_at: string;
 }
 
-export interface SiteSettingRow {
+export type SiteSettingRow = {
   id: string;
   key: string;
   value: Record<string, unknown>;
@@ -394,7 +394,7 @@ export interface SiteSettingRow {
   updated_at: string;
 }
 
-export interface ContactMessageRow {
+export type ContactMessageRow = {
   id: string;
   name: string;
   email: string;
@@ -405,14 +405,14 @@ export interface ContactMessageRow {
   created_at: string;
 }
 
-export interface AdminUserRow {
+export type AdminUserRow = {
   user_id: string;
   email: string;
   role: 'super_admin' | 'admin';
   created_at: string;
 }
 
-export interface ContentVersionRow {
+export type ContentVersionRow = {
   id: string;
   entity_type: 'project' | 'edition' | 'profile';
   entity_id: string;
@@ -427,7 +427,10 @@ export interface ContentVersionRow {
 // ----------------------------------------------------------------------------
 // Supabase Client Database Generic Type
 // ----------------------------------------------------------------------------
-export interface Database {
+export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: '12';
+  };
   public: {
     Tables: {
       media: {
@@ -522,7 +525,9 @@ export interface Database {
         Relationships: [];
       };
     };
-    Views: Record<string, never>;
+    Views: {
+      [_ in never]: never;
+    };
     Functions: {
       is_admin: {
         Args: Record<string, never>;
@@ -557,7 +562,11 @@ export interface Database {
         Returns: Json;
       };
     };
-    Enums: Record<string, never>;
-    CompositeTypes: Record<string, never>;
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
   };
-}
+};
