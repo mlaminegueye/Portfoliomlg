@@ -14,7 +14,7 @@ import { EditionDetailPage } from './pages/EditionDetailPage';
 import { fetchPublicPortfolioBundle } from './lib/queries/public';
 import { getFallbackPortfolioBundle } from './lib/fallbackData';
 import type { PublicPortfolioBundle } from './types/portfolio';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics, type BeforeSendEvent } from '@vercel/analytics/react';
 
 const LazyAdminApp = lazy(() =>
   import('./components/admin/AdminApp').then((m) => ({ default: m.AdminApp }))
@@ -66,11 +66,28 @@ const HomePage: React.FC = () => {
   return <PublicPortfolio bundle={bundle} />;
 };
 
+function filterAnalyticsEvent(event: BeforeSendEvent): BeforeSendEvent | null {
+  try {
+    const parsed = new URL(event.url, window.location.origin);
+    if (parsed.pathname.startsWith('/admin')) {
+      return null;
+    }
+    if (parsed.searchParams.has('preview')) {
+      parsed.searchParams.delete('preview');
+      return { ...event, url: parsed.toString() };
+    }
+  } catch {
+    if (event.url.includes('/admin')) return null;
+  }
+  return event;
+}
+
 export default function App() {
   return (
     <LocaleProvider>
       <BrowserRouter>
         <HashAdminRedirect />
+        <Analytics beforeSend={filterAnalyticsEvent} />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
@@ -91,14 +108,6 @@ export default function App() {
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        <Analytics
-          beforeSend={(event) => {
-            if (event.url.includes('/admin') || event.url.includes('preview=')) {
-              return null;
-            }
-            return event;
-          }}
-        />
       </BrowserRouter>
     </LocaleProvider>
   );
